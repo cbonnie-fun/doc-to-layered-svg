@@ -59,9 +59,10 @@ To try one yourself, copy either set of **Input notes** below, paste them into t
 
 #### Diagram for document ingestion and vector search pipeline
 
-**Input notes:**
+<u>Input notes:</u>
 > User uploads PDF -> Cloud Run service extracts text -> Pub/Sub triggers Ingest Worker -> Embeddings stored in AlloyDB -> Vector Search API serves client queries.
 
+<u>Generated diagram:</u>
 ![PDF Vector Search Architecture](samples/pubsub-ingest-worker.svg)
 
 - Editable layered SVG: [`samples/pubsub-ingest-worker.svg`](samples/pubsub-ingest-worker.svg) (19 `<g>` groups, 29 live `<text>` nodes)
@@ -69,9 +70,10 @@ To try one yourself, copy either set of **Input notes** below, paste them into t
 
 #### Diagram for agentic RAG pipeline
 
-**Input notes:**
+<u>Input notes:</u>
 > User Query -> Orchestrator Agent -> Parallel Retrieval (AlloyDB Vector Store + Cloud Search) -> Reranker -> Gemini Synthesis -> Grounded Response with Citations.
 
+<u>Generated diagram:</u>
 ![Enterprise RAG Architecture](samples/agentic-rag-pipeline.svg)
 
 - Editable layered SVG: [`samples/agentic-rag-pipeline.svg`](samples/agentic-rag-pipeline.svg) (19 `<g>` groups, 20 live `<text>` nodes)
