@@ -51,7 +51,7 @@ This quickstart walks you through setting up the project, running Doc to SVG Stu
    streamlit run app.py
    ```
 
-### Use sample Outputs
+### Use sample outputs
 
 Each diagram below was generated directly from the architecture notes shown above it using `gemini-nano-banana-3` with `task="svg_layering"` and `thinking_level="high"`. Open any `.svg` file in Figma, Illustrator, or VS Code to inspect the editable `<g>` layers (`Background`, `Containers`, `Connectors`, `Nodes`) and live `<text>` elements.
 
@@ -77,7 +77,7 @@ To try one yourself, copy either set of **Input notes** below, paste them into t
 - Editable layered SVG: [`samples/agentic-rag-pipeline.svg`](samples/agentic-rag-pipeline.svg) (19 `<g>` groups, 20 live `<text>` nodes)
 - Composite PNG preview: [`samples/agentic-rag-pipeline.png`](samples/agentic-rag-pipeline.png)
 
-## API Gotchas & Notes
+## API "gotchas"
 
 - **Paid-tier API key required:** You need a paid-tier Gemini API key to use `gemini-nano-banana-3`. Free tier keys return a `429 too_many_requests` error. Enable billing at [ai.dev/rate-limit](https://ai.dev/rate-limit).
 - **`v1beta` API version required:** `generation_config.image_config` (`task="svg_layering"`) is only available in `v1beta`. `app.py` configures `types.HttpOptions(api_version="v1beta", timeout=300_000)`.
