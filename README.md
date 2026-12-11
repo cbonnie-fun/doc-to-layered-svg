@@ -55,7 +55,9 @@ This quickstart walks you through setting up the project, running Doc to SVG Stu
 
 Each diagram below was generated directly from the architecture notes shown above it using `gemini-nano-banana-3` with `task="svg_layering"` and `thinking_level="high"`. Open any `.svg` file in Figma, Illustrator, or VS Code to inspect the editable `<g>` layers (`Background`, `Containers`, `Connectors`, `Nodes`) and live `<text>` elements.
 
-#### 1. Document Ingestion & Vector Search Pipeline
+To try one yourself, copy either set of **Input notes** below, paste them into the text box in the app, and click **Generate layered SVG**. Once the diagram appears on the right, you can download the `.svg` file or enter follow-up edits below the text box.
+
+#### Diagram for document ingestion and vector search pipeline
 
 **Input notes:**
 > User uploads PDF -> Cloud Run service extracts text -> Pub/Sub triggers Ingest Worker -> Embeddings stored in AlloyDB -> Vector Search API serves client queries.
@@ -65,7 +67,7 @@ Each diagram below was generated directly from the architecture notes shown abov
 - Editable layered SVG: [`samples/pubsub-ingest-worker.svg`](samples/pubsub-ingest-worker.svg) (19 `<g>` groups, 29 live `<text>` nodes)
 - Composite PNG preview: [`samples/pubsub-ingest-worker.png`](samples/pubsub-ingest-worker.png)
 
-#### 2. Agentic RAG Pipeline
+#### Diagram for agentic RAG pipeline
 
 **Input notes:**
 > User Query -> Orchestrator Agent -> Parallel Retrieval (AlloyDB Vector Store + Cloud Search) -> Reranker -> Gemini Synthesis -> Grounded Response with Citations.
