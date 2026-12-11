@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700');text {
+        font-family: 'Google Sans', 'Roboto', sans-serif;
+        text-rendering: geometricPrecision;
+      }
+    </style>
+
+    <marker id="arrow-primary" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#1A73E8" />
+    </marker>
+
+    <marker id="arrow-output" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M 1 1.5 L 11 6 L 1 10.5 L 3.2 6 Z" fill="#34A853" />
+    </marker>
+  </defs>
+
+  
+  <g id="Background">
+    <rect x="0" y="0" width="1600" height="900" fill="#FAFAFA" />
+    <line x1="55" y1="132" x2="1545" y2="132" stroke="#E0E0E0" stroke-width="1" />
+  </g>
+
+  
+  <g id="Containers">
+    
+    <rect id="container-client" x="55" y="168" width="280" height="656" rx="16" fill="#E8F0FE" stroke="#C6DAFC" stroke-width="1.5" />
+
+    
+    <rect id="container-ingestion" x="455" y="168" width="1090" height="296" rx="16" fill="#E8F0FE" stroke="#C6DAFC" stroke-width="1.5" />
+
+    
+    <rect id="container-storage" x="860" y="516" width="685" height="308" rx="16" fill="#E8F0FE" stroke="#C6DAFC" stroke-width="1.5" />
+  </g>
+
+  
+  <g id="Connectors">
+    
+    <g id="legend-swatches">
+      <rect x="955" y="69" width="16" height="16" rx="4" fill="#1A73E8" />
+      <rect x="1115" y="69" width="16" height="16" rx="4" fill="#E8F0FE" stroke="#9BBDF9" stroke-width="1.5" />
+      <line x1="1255" y1="77" x2="1283" y2="77" stroke="#1A73E8" stroke-width="2.5" marker-end="url(#arrow-primary)" />
+      <line x1="1415" y1="77" x2="1443" y2="77" stroke="#34A853" stroke-width="2.5" marker-end="url(#arrow-output)" />
+    </g>
+
+    
+    
+    <path id="conn-upload-pdf" d="M 305 322 L 478 322" fill="none" stroke="#1A73E8" stroke-width="2.5" marker-end="url(#arrow-primary)" />
+
+    
+    <path id="conn-extract-text" d="M 705 322 L 883 322" fill="none" stroke="#1A73E8" stroke-width="2.5" marker-end="url(#arrow-primary)" />
+
+    
+    <path id="conn-trigger-worker" d="M 1110 322 L 1288 322" fill="none" stroke="#1A73E8" stroke-width="2.5" marker-end="url(#arrow-primary)" />
+
+    
+    <path id="conn-store-embeddings" d="M 1405 394 L 1405 588" fill="none" stroke="#1A73E8" stroke-width="2.5" marker-end="url(#arrow-primary)" />
+
+    
+    
+    <path id="conn-vector-lookup" d="M 1295 667 L 1117 667" fill="none" stroke="#34A853" stroke-width="2.5" marker-end="url(#arrow-output)" />
+
+    
+    <path id="conn-serve-queries" d="M 890 667 L 312 667" fill="none" stroke="#34A853" stroke-width="2.5" marker-end="url(#arrow-output)" />
+  </g>
+
+  
+  <g id="Nodes">
+    
+    <g id="node-end-user">
+      <rect x="85" y="250" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.75" />
+      <rect x="171" y="268" width="48" height="48" rx="10" fill="#202124" />
+      <circle cx="191" cy="284" r="5" fill="none" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M 181 302 C 181 295 201 295 201 302" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+      <rect x="202" y="282" width="10" height="13" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.75" />
+      <line x1="205" y1="286" x2="209" y2="286" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="205" y1="290" x2="209" y2="290" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="node-cloud-run">
+      <rect x="485" y="250" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2" />
+      <rect x="571" y="268" width="48" height="48" rx="10" fill="#1A73E8" />
+      <path d="M 587 282 L 597 292 L 587 302" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M 596 282 L 606 292 L 596 302" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="node-pub-sub">
+      <rect x="890" y="250" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2" />
+      <rect x="976" y="268" width="48" height="48" rx="10" fill="#1A73E8" />
+      <line x1="1000" y1="292" x2="1000" y2="281" stroke="#FFFFFF" stroke-width="2" />
+      <line x1="1000" y1="292" x2="1010" y2="299" stroke="#FFFFFF" stroke-width="2" />
+      <line x1="1000" y1="292" x2="990" y2="299" stroke="#FFFFFF" stroke-width="2" />
+      <circle cx="1000" cy="292" r="4" fill="#FFFFFF" />
+      <circle cx="1000" cy="280" r="3" fill="#FFFFFF" />
+      <circle cx="1011" cy="300" r="3" fill="#FFFFFF" />
+      <circle cx="989" cy="300" r="3" fill="#FFFFFF" />
+    </g>
+
+    
+    <g id="node-ingest-worker">
+      <rect x="1295" y="250" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2" />
+      <rect x="1381" y="268" width="48" height="48" rx="10" fill="#1A73E8" />
+      <rect x="1393" y="280" width="24" height="24" rx="4" fill="none" stroke="#FFFFFF" stroke-width="2" />
+      <circle cx="1401" cy="288" r="2.2" fill="#FFFFFF" />
+      <circle cx="1409" cy="296" r="2.2" fill="#FFFFFF" />
+      <path d="M 1403 288 L 1409 288 L 1409 294" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="node-alloydb">
+      <rect x="1295" y="595" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2" />
+      <rect x="1381" y="613" width="48" height="48" rx="10" fill="#1A73E8" />
+      <ellipse cx="1405" cy="628" rx="11" ry="4" fill="none" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M 1394 628 L 1394 646 C 1394 648.5 1398.9 650 1405 650 C 1411.1 650 1416 648.5 1416 646 L 1416 628" fill="none" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M 1394 637 C 1394 639.5 1398.9 641 1405 641 C 1411.1 641 1416 639.5 1416 637" fill="none" stroke="#FFFFFF" stroke-width="2" />
+    </g>
+
+    
+    <g id="node-vector-search-api">
+      <rect x="890" y="595" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2" />
+      <rect x="976" y="613" width="48" height="48" rx="10" fill="#1A73E8" />
+      <circle cx="998" cy="635" r="9" fill="none" stroke="#FFFFFF" stroke-width="2.2" />
+      <line x1="1004.5" y1="641.5" x2="1012" y2="649" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" />
+      <circle cx="998" cy="635" r="2.2" fill="#FFFFFF" />
+    </g>
+
+    
+    <g id="node-query-client">
+      <rect x="85" y="595" width="220" height="144" rx="12" fill="#FFFFFF" stroke="#5F6368" stroke-width="1.75" />
+      <rect x="171" y="613" width="48" height="48" rx="10" fill="#202124" />
+      <rect x="183" y="626" width="24" height="20" rx="3" fill="none" stroke="#FFFFFF" stroke-width="2" />
+      <line x1="183" y1="632" x2="207" y2="632" stroke="#FFFFFF" stroke-width="1.75" />
+      <line x1="188" y1="637" x2="200" y2="637" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+      <line x1="188" y1="641" x2="196" y2="641" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" />
+    </g>
+  </g>
+
+  
+  <g id="Labels">
+    
+    <text x="55" y="74" font-size="28" font-weight="700" fill="#202124">PDF Vector Search Architecture</text>
+    <text x="55" y="104" font-size="15" font-weight="400" fill="#5F6368">Document Ingestion &amp; Query Pipeline</text>
+
+    
+    <text x="979" y="82" font-size="13" font-weight="500" fill="#202124">Primary Nodes</text>
+    <text x="1139" y="82" font-size="13" font-weight="500" fill="#202124">Containers</text>
+    <text x="1295" y="82" font-size="13" font-weight="500" fill="#202124">Ingest Paths</text>
+    <text x="1455" y="82" font-size="13" font-weight="500" fill="#202124">Output Paths</text>
+
+    
+    <text x="85" y="206" font-size="15" font-weight="700" fill="#202124">Client Applications</text>
+    <text x="485" y="206" font-size="15" font-weight="700" fill="#202124">Ingestion &amp; Processing</text>
+    <text x="890" y="554" font-size="15" font-weight="700" fill="#202124">Vector Storage &amp; Serving</text>
+
+    
+    <text x="195" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">End User</text>
+    <text x="195" y="368" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Uploads PDF Document</text>
+
+    <text x="595" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">Cloud Run Service</text>
+    <text x="595" y="368" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Extracts PDF Text</text>
+
+    <text x="1000" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">Cloud Pub/Sub</text>
+    <text x="1000" y="368" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Triggers Ingest Worker</text>
+
+    <text x="1405" y="344" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">Ingest Worker</text>
+    <text x="1405" y="368" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Generates Vector Embeddings</text>
+
+    <text x="1405" y="689" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">AlloyDB Database</text>
+    <text x="1405" y="713" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Stores Vector Embeddings</text>
+
+    <text x="1000" y="689" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">Vector Search API</text>
+    <text x="1000" y="713" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Serves Client Queries</text>
+
+    <text x="195" y="689" text-anchor="middle" font-size="16" font-weight="700" fill="#202124">Query Client</text>
+    <text x="195" y="713" text-anchor="middle" font-size="13" font-weight="500" fill="#5F6368">Receives Search Results</text>
+
+    
+    <g id="connector-label-upload">
+      <rect x="349" y="309" width="92" height="26" rx="13" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.25" />
+      <text x="395" y="326" text-anchor="middle" font-size="12" font-weight="500" fill="#202124">Upload PDF</text>
+    </g>
+
+    <g id="connector-label-publish">
+      <rect x="741" y="309" width="112" height="26" rx="13" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.25" />
+      <text x="797" y="326" text-anchor="middle" font-size="12" font-weight="500" fill="#202124">Publish Event</text>
+    </g>
+
+    <g id="connector-label-trigger">
+      <rect x="1143" y="309" width="118" height="26" rx="13" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.25" />
+      <text x="1202" y="326" text-anchor="middle" font-size="12" font-weight="500" fill="#202124">Trigger Worker</text>
+    </g>
+
+    <g id="connector-label-store">
+      <rect x="1335" y="477" width="140" height="26" rx="13" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.25" />
+      <text x="1405" y="494" text-anchor="middle" font-size="12" font-weight="500" fill="#202124">Store Embeddings</text>
+    </g>
+
+    <g id="connector-label-retrieve">
+      <rect x="1140" y="654" width="124" height="26" rx="13" fill="#FFFFFF" stroke="#34A853" stroke-width="1.25" />
+      <text x="1202" y="671" text-anchor="middle" font-size="12" font-weight="500" fill="#202124">Retrieve Vectors</text>
+    </g>
+
+    <g id="connector-label-serve">
+      <rect x="520" y="654" width="156" height="26" rx="13" fill="#FFFFFF" stroke="#34A853" stroke-width="1.25" />
+      <text x="598" y="671" text-anchor="middle" font-size="12" font-weight="500" fill="#202124">Serve Client Queries</text>
+    </g>
+  </g>
+</svg>
