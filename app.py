@@ -113,7 +113,7 @@ def main() -> None:
             st.rerun()
 
     doc_input = st.text_area(
-        "Enter technical docs or a system description to turn them into a layered .svg diagram.",
+        "Enter a system description or technical docs to generate a layered SVG diagram out of the content.",
         height=200,
         placeholder=(
             "e.g., User uploads PDF -> Cloud Run extracts text -> "
