@@ -19,6 +19,10 @@ STYLE_PREFIX = (
     "System description:\n"
 )
 
+# Maximum size of the diagram preview, in pixels.
+PREVIEW_HEIGHT = 450
+PREVIEW_WIDTH = 700
+
 
 @dataclass
 class SvgResult:
@@ -95,7 +99,7 @@ def generate_svg(
 
 
 def main() -> None:
-    st.set_page_config(page_title="Doc to SVG Studio", layout="wide")
+    st.set_page_config(page_title="Doc to SVG Studio", layout="centered")
     st.title("Doc to SVG Studio")
     st.caption("Powered by Nano Banana 3 (gemini-nano-banana-3) + Interactions API")
 
@@ -108,51 +112,57 @@ def main() -> None:
             st.session_state.pop("result", None)
             st.rerun()
 
-    col1, col2 = st.columns([1, 1.3])
+    doc_input = st.text_area(
+        "Enter technical docs or a system description to turn them into a layered .svg diagram.",
+        height=200,
+        placeholder=(
+            "e.g., User uploads PDF -> Cloud Run extracts text -> "
+            "Pub/Sub triggers worker -> Embeddings stored in AlloyDB..."
+        ),
+    )
+    if st.button("Generate layered SVG", type="primary") and doc_input.strip():
+        with st.spinner("Generating layered SVG (1-3 minutes)..."):
+            try:
+                st.session_state.result = generate_svg(
+                    STYLE_PREFIX + doc_input.strip(),
+                    aspect_ratio,
+                    thinking_level,
+                )
+            except Exception as exc:
+                st.error(f"Generation failed: {exc}")
 
-    with col1:
-        doc_input = st.text_area(
-            "Enter technical docs or a system description to turn them into a layered .svg diagram.",
-            height=200,
-            placeholder=(
-                "e.g., User uploads PDF -> Cloud Run extracts text -> "
-                "Pub/Sub triggers worker -> Embeddings stored in AlloyDB..."
-            ),
+    result: SvgResult | None = st.session_state.get("result")
+    if result:
+        st.caption(
+            "To revise the diagram, edit the text above and generate again. "
+            "For small changes, such as a color or a label, download the image "
+            "and edit the .svg file directly."
         )
-        if st.button("Generate layered SVG", type="primary") and doc_input.strip():
-            with st.spinner("Generating layered SVG (1-3 minutes)..."):
-                try:
-                    st.session_state.result = generate_svg(
-                        STYLE_PREFIX + doc_input.strip(),
-                        aspect_ratio,
-                        thinking_level,
-                    )
-                except Exception as exc:
-                    st.error(f"Generation failed: {exc}")
 
-        if st.session_state.get("result"):
-            st.caption(
-                "To revise the diagram, edit the text above and generate again. "
-                "For small changes, such as a color or a label, download the .svg "
-                "and edit it directly."
-            )
-
-    with col2:
-        result = st.session_state.get("result")
-        if result and result.svg_text:
-            components.html(
-                f'<div style="width:100%;overflow:auto;">{result.svg_text}</div>',
-                height=520,
-            )
-            st.download_button(
-                "Download .svg",
-                data=result.svg_text,
-                file_name="architecture-diagram.svg",
-                mime="image/svg+xml",
-            )
-        elif result and result.png_bytes:
-            st.warning("Model returned a composite PNG without an SVG layer part.")
-            st.image(result.png_bytes, use_container_width=True)
+    if result and result.svg_text:
+        # Scale the SVG to fit a fixed-height preview box. The SVG's viewBox
+        # keeps its aspect ratio, so wide and tall diagrams both fit.
+        components.html(
+            "<style>html, body { margin: 0; height: 100%; }"
+            "svg { display: block; width: 100%; height: 100%; }</style>"
+            f"{result.svg_text}",
+            height=PREVIEW_HEIGHT,
+        )
+        st.download_button(
+            "Download image",
+            data=result.svg_text,
+            file_name="architecture-diagram.svg",
+            mime="image/svg+xml",
+        )
+    elif result and result.png_bytes:
+        st.warning("Model returned a composite PNG without an SVG layer part.")
+        st.image(result.png_bytes, width=PREVIEW_WIDTH)
+        st.download_button(
+            "Download image",
+            data=result.png_bytes,
+            file_name="architecture-diagram.png",
+            mime="image/png",
+        )
 
 
 if __name__ == "__main__":
