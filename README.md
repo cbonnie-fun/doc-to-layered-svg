@@ -2,7 +2,7 @@
 
 The Doc to SVG Studio app turns raw technical documentation or architecture notes into **editable, layered SVG diagrams** (with intact `<g>` groups and live `<text>` elements) that you can edit directly in Figma, Illustrator, or VS Code. This app is powered by Nano Banana 3 (`gemini-nano-banana-3`) and the Gemini Interactions API.
 
-![Doc to SVG Studio UI](assets/app-screenshot.png)
+![Doc to SVG Studio UI](doc-to-svg.png)
 
 ## Features
 
