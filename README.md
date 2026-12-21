@@ -1,12 +1,12 @@
 # Doc to SVG Studio
 
-The Doc to SVG Studio app turns raw technical documentation or architecture notes into **editable, layered SVG diagrams** (with intact `<g>` groups and live `<text>` elements) that you can edit directly in Figma, Illustrator, or VS Code. This app is powered by Nano Banana 3 (`gemini-nano-banana-3`) and the Gemini Interactions API.
+The Doc to SVG Studio app turns system notes or technical documentation into **editable, layered SVG diagrams** (with intact `<g>` groups and live `<text>` elements) that you can edit directly in Figma, Illustrator, or VS Code. This app is powered by Nano Banana 3 (`gemini-nano-banana-3`) and the Gemini Interactions API.
 
 ![Doc to SVG Studio UI](doc-to-svg.png)
 
 ## Features
 
-- **Paste plain-text notes to create a diagram:** Paste in technical documentation or architecture notes in Markdown and automatically generate vectors with clean styling, organized SVG layers (`Background`, `Containers`, `Connectors`, `Nodes`, `Labels`), and Google-inspired colors.
+- **Paste plain-text notes to create a diagram:** Paste in system notes or technical docs in Markdown and automatically generate vectors with clean styling, organized SVG layers (`Background`, `Containers`, `Connectors`, `Nodes`, `Labels`), and Google-inspired colors.
 - **Generate editable SVGs with a backup preview:** Call Nano Banana 3 with `task="svg_layering"` to get a layered `.svg` file you can edit, plus a standard `.png` preview.
 - **Preview and download right from the browser:** Inspect the rendered diagram directly in Streamlit and export the `.svg` for Figma, Illustrator, or VS Code (with an automatic `.png` fallback if an SVG isn't returned).
 
@@ -51,7 +51,7 @@ This quickstart walks you through setting up the project, running Doc to SVG Stu
 
 ### Use sample outputs
 
-Each diagram below was generated directly from the architecture notes shown above it using `gemini-nano-banana-3` with `task="svg_layering"` and `thinking_level="high"`. Open any `.svg` file in Figma, Illustrator, or VS Code to inspect the editable `<g>` layers (`Background`, `Containers`, `Connectors`, `Nodes`) and live `<text>` elements.
+Each diagram below was generated directly from the system notes shown above it using `gemini-nano-banana-3` with `task="svg_layering"` and `thinking_level="high"`. Open any `.svg` file in Figma, Illustrator, or VS Code to inspect the editable `<g>` layers (`Background`, `Containers`, `Connectors`, `Nodes`) and live `<text>` elements.
 
 To try one yourself, copy either set of **Input notes** below, paste them into the text box in the app, and click **Generate diagram**. Once the diagram appears on the right, you can download the `.svg` file to edit directly, or update your notes and generate again.
 
