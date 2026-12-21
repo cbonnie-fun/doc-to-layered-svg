@@ -16,7 +16,7 @@ STYLE_PREFIX = (
     "(Background, Containers, Connectors, Nodes, Labels), use Google Sans/Roboto "
     "with short 2-4 word labels, and apply #1A73E8 for primary nodes, #E8F0FE for "
     "containers, #34A853 for output paths, and #202124 for text.\n\n"
-    "Architecture notes:\n"
+    "System description:\n"
 )
 
 
@@ -112,7 +112,7 @@ def main() -> None:
 
     with col1:
         doc_input = st.text_area(
-            "Enter technical docs or architecture notes to turn them into a layered .svg diagram. ",
+            "Enter technical docs or a system description to turn them into a layered .svg diagram.",
             height=200,
             placeholder=(
                 "e.g., User uploads PDF -> Cloud Run extracts text -> "
