@@ -22,7 +22,6 @@ STYLE_PREFIX = (
 
 @dataclass
 class SvgResult:
-    interaction_id: str
     svg_text: str | None
     png_bytes: bytes | None
 
@@ -61,7 +60,6 @@ def _extract_result(interaction) -> SvgResult:
                     png_bytes = raw
 
     return SvgResult(
-        interaction_id=interaction.id,
         svg_text=svg_text,
         png_bytes=png_bytes,
     )
@@ -71,9 +69,13 @@ def generate_svg(
     prompt: str,
     aspect_ratio: str = "16:9",
     thinking_level: str = "high",
-    previous_interaction_id: str | None = None,
 ) -> SvgResult:
-    """Generates or refines an editable layered SVG using Nano Banana 3."""
+    """Generates an editable layered SVG using Nano Banana 3.
+
+    SVG layering requests are single-turn: the API rejects
+    previous_interaction_id when image_config.task is svg_layering.
+    To revise a diagram, generate it again with an updated prompt.
+    """
     kwargs = {
         "model": "gemini-nano-banana-3",
         "input": prompt,
@@ -87,8 +89,6 @@ def generate_svg(
             "image_size": "2K",
         },
     }
-    if previous_interaction_id:
-        kwargs["previous_interaction_id"] = previous_interaction_id
 
     interaction = get_client().interactions.create(**kwargs)
     return _extract_result(interaction)
@@ -130,39 +130,12 @@ def main() -> None:
                 except Exception as exc:
                     st.error(f"Generation failed: {exc}")
 
-        result: SvgResult | None = st.session_state.get("result")
-        if result:
-            edit_prompt = st.text_input(
-                "2. Refine existing diagram (multi-turn)",
-                placeholder=(
-                    "e.g., Change the AlloyDB node fill to #FBBC04 and "
-                    "rename 'Worker' to 'Ingest Worker'"
-                ),
+        if st.session_state.get("result"):
+            st.caption(
+                "To revise the diagram, edit the text above and generate again. "
+                "For small changes, such as a color or a label, download the .svg "
+                "and edit it directly."
             )
-            if st.button("Apply Edit") and edit_prompt.strip():
-                with st.spinner("Refining diagram..."):
-                    try:
-                        updated = generate_svg(
-                            edit_prompt.strip(),
-                            aspect_ratio,
-                            thinking_level,
-                            previous_interaction_id=result.interaction_id,
-                        )
-                        # Report what the edit actually returned
-                        if not updated.svg_text:
-                            if updated.png_bytes:
-                                st.warning("The edit returned a PNG but no SVG. Showing the PNG it returned.")
-                                st.image(updated.png_bytes, caption="PNG returned by the edit")
-                            else:
-                                st.warning("The edit returned no image. Showing the previous version.")
-
-                        st.session_state.result = SvgResult(
-                            interaction_id=updated.interaction_id,
-                            svg_text=updated.svg_text or result.svg_text,
-                            png_bytes=updated.png_bytes or result.png_bytes,
-                        )
-                    except Exception as exc:
-                        st.error(f"Refinement failed: {exc}")
 
     with col2:
         result = st.session_state.get("result")
