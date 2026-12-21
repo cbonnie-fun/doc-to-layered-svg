@@ -1,6 +1,6 @@
 # Doc to SVG Studio
 
-The Doc to SVG Studio app turns raw technical documentation or architecture notes into **editable, layered SVG diagrams** (with intact `<g>` groups and live `<text>` elements) and lets you refine them iteratively via multi-turn edits. This app is powered by Nano Banana 3 (`gemini-nano-banana-3`) and the Gemini Interactions API.
+The Doc to SVG Studio app turns raw technical documentation or architecture notes into **editable, layered SVG diagrams** (with intact `<g>` groups and live `<text>` elements) that you can edit directly in Figma, Illustrator, or VS Code. This app is powered by Nano Banana 3 (`gemini-nano-banana-3`) and the Gemini Interactions API.
 
 ![Doc to SVG Studio UI](assets/app-screenshot.png)
 
@@ -8,17 +8,15 @@ The Doc to SVG Studio app turns raw technical documentation or architecture note
 
 - **Paste plain-text notes to create a diagram:** Paste in technical documentation or architecture notes in Markdown and automatically generate vectors with clean styling, organized SVG layers (`Background`, `Containers`, `Connectors`, `Nodes`, `Labels`), and Google-inspired colors.
 - **Generate editable SVGs with a backup preview:** Call Nano Banana 3 with `task="svg_layering"` to get a layered `.svg` file you can edit, plus a standard `.png` preview.
-- **Refine specific details without starting over:** Pass `previous_interaction_id` on follow-up prompts to change a single label or color while keeping the rest of your layout intact.
 - **Preview and download right from the browser:** Inspect the rendered diagram directly in Streamlit and export the `.svg` for Figma, Illustrator, or VS Code (with an automatic `.png` fallback if an SVG isn't returned).
 
 ## How it works
 
-The app lives in a single [`app.py` file](app.py) with four steps:
+The app lives in a single [`app.py` file](app.py) with three steps:
 
 1. **Builds the prompt:** When you click **Generate layered SVG**, the app prepends the `STYLE_PREFIX` constant to your pasted notes. This single prompt gives the model all the vector style, color, font, and `<g>` layer instructions it needs, without needing a separate step to format your notes into an image prompt.
 2. **Generates the layered SVG:** The `generate_svg()` function sends your prompt to the `gemini-nano-banana-3` model using the `client.interactions.create()` method (configured for the `v1beta` API version). It passes `image_config={"task": "svg_layering"}` to request editable SVG layers, along with the aspect ratio and `thinking_level` setting you picked in the sidebar.
-3. **Extracts and previews the result:** The `_extract_result()` helper function reads the model's response, decodes the returned `.svg` text and backup `.png` image, and saves them—along with the response's `interaction_id`—in Streamlit's `st.session_state` dictionary so the app can render the live SVG and provide a download button.
-4. **Refines with follow-up edits:** When you submit an edit, the app calls `generate_svg()` again and passes the saved `interaction_id` via the `previous_interaction_id` parameter. That tells the Interactions API to modify only the specific labels, colors, or nodes you asked for instead of starting a new diagram from scratch.
+3. **Extracts and previews the result:** The `_extract_result()` helper function reads the model's response, decodes the returned `.svg` text and backup `.png` image, and saves them in Streamlit's `st.session_state` dictionary so the app can render the live SVG and provide a download button.
 
 ## Quickstart
 
@@ -55,7 +53,7 @@ This quickstart walks you through setting up the project, running Doc to SVG Stu
 
 Each diagram below was generated directly from the architecture notes shown above it using `gemini-nano-banana-3` with `task="svg_layering"` and `thinking_level="high"`. Open any `.svg` file in Figma, Illustrator, or VS Code to inspect the editable `<g>` layers (`Background`, `Containers`, `Connectors`, `Nodes`) and live `<text>` elements.
 
-To try one yourself, copy either set of **Input notes** below, paste them into the text box in the app, and click **Generate layered SVG**. Once the diagram appears on the right, you can download the `.svg` file or enter follow-up edits below the text box.
+To try one yourself, copy either set of **Input notes** below, paste them into the text box in the app, and click **Generate layered SVG**. Once the diagram appears on the right, you can download the `.svg` file to edit directly, or update your notes and generate again.
 
 #### Diagram for document ingestion and vector search pipeline
 
@@ -84,6 +82,7 @@ To try one yourself, copy either set of **Input notes** below, paste them into t
 - **Paid-tier API key required:** You need a paid-tier Gemini API key to use `gemini-nano-banana-3`. Free tier keys return a `429 too_many_requests` error. Enable billing at [ai.dev/rate-limit](https://ai.dev/rate-limit).
 - **`v1beta` API version required:** `generation_config.image_config` (`task="svg_layering"`) is only available in `v1beta`. `app.py` configures `types.HttpOptions(api_version="v1beta", timeout=300_000)`.
 - **Long timeout required (`>= 300s`):** `svg_layering` at `2K` resolution can take 1–3+ minutes. `app.py` configures `timeout=300_000`.
+- **SVG layering is single-turn only:** The Interactions API rejects `previous_interaction_id` when `image_config.task` is `"svg_layering"`. To revise a diagram, update your prompt and generate again—or download the `.svg` to edit labels and colors directly.
 - **Unsupported generation parameters:** Don't pass `max_output_tokens`, `temperature`, `top_p`, or `seed` — Nano Banana 3 rejects them with `400 INVALID_ARGUMENT`.
 - **Thinking level:** `high` (default) produces cleaner labels on dense diagrams. Switch to `medium` in the sidebar for faster iteration while testing.
 - **Switching to Vertex AI:** If you adapt `genai.Client` for Vertex AI (`enterprise=True`), you must set `location="global"`. Regional endpoints return `404 NOT_FOUND`.
