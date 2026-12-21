@@ -120,7 +120,7 @@ def main() -> None:
             "Pub/Sub triggers worker -> Embeddings stored in AlloyDB..."
         ),
     )
-    if st.button("Generate layered SVG", type="primary") and doc_input.strip():
+    if st.button("Generate diagram", type="primary") and doc_input.strip():
         with st.spinner("Generating layered SVG (1-3 minutes)..."):
             try:
                 st.session_state.result = generate_svg(

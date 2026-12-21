@@ -14,7 +14,7 @@ The Doc to SVG Studio app turns raw technical documentation or architecture note
 
 The app lives in a single [`app.py` file](app.py) with three steps:
 
-1. **Builds the prompt:** When you click **Generate layered SVG**, the app prepends the `STYLE_PREFIX` constant to your pasted notes. This single prompt gives the model all the vector style, color, font, and `<g>` layer instructions it needs, without needing a separate step to format your notes into an image prompt.
+1. **Builds the prompt:** When you click **Generate diagram**, the app prepends the `STYLE_PREFIX` constant to your pasted notes. This single prompt gives the model all the vector style, color, font, and `<g>` layer instructions it needs, without needing a separate step to format your notes into an image prompt.
 2. **Generates the layered SVG:** The `generate_svg()` function sends your prompt to the `gemini-nano-banana-3` model using the `client.interactions.create()` method (configured for the `v1beta` API version). It passes `image_config={"task": "svg_layering"}` to request editable SVG layers, along with the aspect ratio and `thinking_level` setting you picked in the sidebar.
 3. **Extracts and previews the result:** The `_extract_result()` helper function reads the model's response, decodes the returned `.svg` text and backup `.png` image, and saves them in Streamlit's `st.session_state` dictionary so the app can render the live SVG and provide a download button.
 
@@ -53,7 +53,7 @@ This quickstart walks you through setting up the project, running Doc to SVG Stu
 
 Each diagram below was generated directly from the architecture notes shown above it using `gemini-nano-banana-3` with `task="svg_layering"` and `thinking_level="high"`. Open any `.svg` file in Figma, Illustrator, or VS Code to inspect the editable `<g>` layers (`Background`, `Containers`, `Connectors`, `Nodes`) and live `<text>` elements.
 
-To try one yourself, copy either set of **Input notes** below, paste them into the text box in the app, and click **Generate layered SVG**. Once the diagram appears on the right, you can download the `.svg` file to edit directly, or update your notes and generate again.
+To try one yourself, copy either set of **Input notes** below, paste them into the text box in the app, and click **Generate diagram**. Once the diagram appears on the right, you can download the `.svg` file to edit directly, or update your notes and generate again.
 
 #### Diagram for document ingestion and vector search pipeline
 
