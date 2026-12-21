@@ -148,6 +148,13 @@ def main() -> None:
                             thinking_level,
                             previous_interaction_id=result.interaction_id,
                         )
+                        # Report what the edit actually returned
+                        if not updated.svg_text:
+                            if updated.png_bytes:
+                                st.warning("The edit returned a PNG but no SVG. Showing the PNG it returned.")
+                                st.image(updated.png_bytes, caption="PNG returned by the edit")
+                            else:
+                                st.warning("The edit returned no image. Showing the previous version.")
                         st.session_state.result = SvgResult(
                             interaction_id=updated.interaction_id,
                             svg_text=updated.svg_text or result.svg_text,
