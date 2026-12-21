@@ -155,6 +155,7 @@ def main() -> None:
                                 st.image(updated.png_bytes, caption="PNG returned by the edit")
                             else:
                                 st.warning("The edit returned no image. Showing the previous version.")
+
                         st.session_state.result = SvgResult(
                             interaction_id=updated.interaction_id,
                             svg_text=updated.svg_text or result.svg_text,
