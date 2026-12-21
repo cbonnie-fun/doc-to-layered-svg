@@ -101,7 +101,7 @@ def generate_svg(
 def main() -> None:
     st.set_page_config(page_title="Doc to SVG Studio", layout="centered")
     st.title("Doc to SVG Studio")
-    st.caption("Powered by Nano Banana 3 (gemini-nano-banana-3) + Interactions API")
+    st.caption("Powered by Nano Banana 3 + the Interactions API")
 
     with st.sidebar:
         aspect_ratio = st.selectbox("Aspect Ratio", ["16:9", "4:3", "3:4", "1:1"], index=0)
