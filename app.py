@@ -149,7 +149,7 @@ def main() -> None:
             height=PREVIEW_HEIGHT,
         )
         st.download_button(
-            "Download image",
+            "Download SVG file",
             data=result.svg_text,
             file_name="architecture-diagram.svg",
             mime="image/svg+xml",
