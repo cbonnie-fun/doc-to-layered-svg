@@ -158,7 +158,7 @@ def main() -> None:
         st.warning("Model returned a composite PNG without an SVG layer part.")
         st.image(result.png_bytes, width=PREVIEW_WIDTH)
         st.download_button(
-            "Download image",
+            "Download PNG file",
             data=result.png_bytes,
             file_name="architecture-diagram.png",
             mime="image/png",
